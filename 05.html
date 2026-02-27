@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let teamHistory = [
+            {
+                name: "Messi",
+                position: "Forward",
+                nationality: "Argentina",
+                seasons: [
+                    { season: "2021-2022", matches: 30, goals: 20, assists: 10, yellowCards: 2 },
+                    { season: "2022-2023", matches: 32, goals: 19, assists: 16, yellowCards: 1 },
+                    { season: "2023-2024", matches: 32, goals: 25, assists: 15, yellowCards: 3 }
+                ]
+            },
+            {
+                name: "Ronaldo",
+                position: "Forward",
+                nationality: "Portugal",
+                seasons: [
+                    { season: "2021-2022", matches: 28, goals: 18, assists: 5, yellowCards: 4 }
+                ]
+            }
+        ];
+
+        function generatePlayerSeasonReport(playerName, teamHistory) {
+
+            let player = teamHistory.find(function (p) {
+                return p.name === playerName;
+            });
+
+            if (!player) {
+                return "Không tìm thấy cầu thủ " + playerName;
+            }
+
+            let totalMatches = player.seasons.reduce(function (sum, s) {
+                return sum + s.matches;
+            }, 0);
+
+            let totalGoals = player.seasons.reduce(function (sum, s) {
+                return sum + s.goals;
+            }, 0);
+
+            let totalAssists = player.seasons.reduce(function (sum, s) {
+                return sum + s.assists;
+            }, 0);
+
+            let totalYellowCards = player.seasons.reduce(function (sum, s) {
+                return sum + s.yellowCards;
+            }, 0);
+
+            let averageGoalsPerMatch = Number((totalGoals / totalMatches).toFixed(2));
+            let averageAssistsPerMatch = Number((totalAssists / totalMatches).toFixed(2));
+
+            let bestSeason = player.seasons.reduce(function (best, current) {
+
+                if (current.goals > best.goals) {
+                    return current;
+                }
+
+                if (current.goals === best.goals && current.assists > best.assists) {
+                    return current;
+                }
+
+                return best;
+
+            });
+
+            return {
+                name: player.name,
+                position: player.position,
+                nationality: player.nationality,
+                careerStats: {
+                    totalMatches: totalMatches,
+                    totalGoals: totalGoals,
+                    totalAssists: totalAssists,
+                    totalYellowCards: totalYellowCards,
+                    averageGoalsPerMatch: averageGoalsPerMatch,
+                    averageAssistsPerMatch: averageAssistsPerMatch,
+                    bestSeason: {
+                        season: bestSeason.season,
+                        goals: bestSeason.goals,
+                        assists: bestSeason.assists
+                    }
+                }
+            };
+        }
+
+        console.log(generatePlayerSeasonReport("Messi", teamHistory));
+    </script>
+</body>
+
+</html>
